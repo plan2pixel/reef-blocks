@@ -1,0 +1,17 @@
+{
+  "name": "reef-blocks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 10x10 block puzzle under the sea. Fill rows and columns with coral to free the fish. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

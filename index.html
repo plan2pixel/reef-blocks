@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06343f" />
+    <title>Reef Blocks</title>
+    <meta name="description" content="A 10x10 block puzzle under the sea. Fill rows and columns with coral to free the fish." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="cv" aria-label="Reef board. Drag coral pieces from the tray onto the board."></canvas>
+
+    <header id="hud" class="hud" hidden>
+      <div class="score"><span id="score">0</span><small id="best">Best 0</small></div>
+      <p id="mode" class="mode"></p>
+      <div class="btns">
+        <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+        <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+      </div>
+    </header>
+
+    <section id="start" class="overlay">
+      <div class="card">
+        <p class="logo">🐠</p>
+        <h1>Reef Blocks</h1>
+        <p class="sub">Drag coral onto the seabed. Fill a whole row or column to clear it and set the fish free. Clear a row and a column at once for a turtle bonus.</p>
+        <button type="button" id="btn-classic" class="btn primary">Play</button>
+        <button type="button" id="btn-daily" class="btn">Daily Reef <small id="daily-note"></small></button>
+        <p class="tiny">The game ends when none of your three pieces fit.</p>
+        <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay" hidden>
+      <div class="card small">
+        <h2>Paused</h2>
+        <button type="button" id="btn-resume" class="btn primary">Keep playing</button>
+        <button type="button" id="btn-restart" class="btn">Start again</button>
+        <button type="button" id="btn-end" class="btn ghost">End game</button>
+      </div>
+    </section>
+
+    <section id="over" class="overlay" hidden>
+      <div class="card">
+        <p class="kicker" id="o-kicker">No more room</p>
+        <h2 id="o-score">0</h2>
+        <p id="o-best" class="sub"></p>
+        <canvas id="tank" class="tank" width="600" height="220" aria-label="Your reef with the fish you freed"></canvas>
+        <dl class="stats">
+          <div><dt>Lines cleared</dt><dd id="o-lines">0</dd></div>
+          <div><dt>Fish freed</dt><dd id="o-fish">0</dd></div>
+          <div><dt>Turtles</dt><dd id="o-turtles">0</dd></div>
+          <div><dt>Best combo</dt><dd id="o-combo">0</dd></div>
+        </dl>
+        <button type="button" id="btn-again" class="btn primary">Play again</button>
+        <button type="button" id="btn-menu" class="btn ghost">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
